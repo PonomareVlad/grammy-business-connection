@@ -13,5 +13,11 @@ export const {
 // Default grammY bot instance
 export const bot = new Bot(token)
 
-// Sample handler for a simple echo bot
-bot.on(':business_connection_id', ctx => console.log(ctx.msg))
+bot.use((ctx, next) => {
+    console.log('bot.use', ctx.businessConnectionId())
+    return next()
+})
+
+bot.on(':business_connection_id', ctx => console.log(':business_connection_id', ctx.businessConnectionId()))
+
+bot.on('business_message', ctx => console.log('business_message', ctx.businessConnectionId()))
