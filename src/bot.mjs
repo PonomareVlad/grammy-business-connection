@@ -14,10 +14,10 @@ export const {
 export const bot = new Bot(token)
 
 bot.use((ctx, next) => {
-    console.log('bot.use', ctx.businessConnectionId())
+    console.log('bot.use', ctx.businessConnectionId?.())
     return next()
 })
 
-bot.on(':business_connection_id', ctx => console.log(':business_connection_id', ctx.businessConnectionId()))
+bot.on(':business_connection_id', ctx => console.log(':business_connection_id', ctx.businessConnectionId?.()))
 
-bot.on('business_message', ctx => console.log('business_message', ctx.businessConnectionId()))
+bot.on('business_message', ctx => console.log('business_message', ctx.businessConnectionId?.()))
